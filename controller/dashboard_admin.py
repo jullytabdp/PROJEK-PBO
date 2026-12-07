@@ -35,15 +35,14 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
 
     def _atur_tabel(self):
         # Tabel Produk
-        self.tbl_produk.setColumnCount(7)
+        self.tbl_produk.setColumnCount(6)
         self.tbl_produk.setHorizontalHeaderLabels(
-            ["ID", "Nama Produk", "Jenis", "Warna", "Bahan", "Stok", "Info Produk"]
+            ["ID", "Nama Produk", "Jenis", "Warna", "Bahan", "Stok"]
         )
         self.tbl_produk.verticalHeader().setVisible(False)
         h_produk = self.tbl_produk.horizontalHeader()
         h_produk.setSectionResizeMode(QtWidgets.QHeaderView.ResizeToContents)
         h_produk.setSectionResizeMode(1, QtWidgets.QHeaderView.Stretch)
-        h_produk.setSectionResizeMode(6, QtWidgets.QHeaderView.Stretch)
 
         # Tabel Toko
         self.tbl_toko.setColumnCount(4)
@@ -128,7 +127,6 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
                 hijab.get_warna(),
                 hijab.get_bahan(),
                 str(hijab.get_stok()),
-                hijab.info(),
             ]
             for col, teks in enumerate(nilai):
                 self.tbl_produk.setItem(row, col, QtWidgets.QTableWidgetItem(teks))

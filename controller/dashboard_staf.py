@@ -1,13 +1,9 @@
-"""Controller halaman Dashboard Staf Gudang.
-
-Hak akses: lihat/cari Produk, lihat Toko, serta lihat, tambah, dan ubah status Pengiriman
-(tanpa Hapus).
-"""
+"""Controller halaman Dashboard Staf Gudang (lihat Produk/Toko, kelola Pengiriman)."""
 
 from PyQt5 import QtCore, QtWidgets
 from controller.dialog_pengiriman import (
     Dialog_tambah_pengiriman,
-    Dialog_ubah_status_pengiriman,
+    Dialog_ubah_pengiriman,
 )
 from model.Pengiriman import Pengiriman
 from model.Produk import Hijab
@@ -29,25 +25,20 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
                 f"Login: {self.current_user.get_nama_lengkap()} ({self.current_user.get_role()})"
             )
 
-        # Staf tidak boleh menghapus pengiriman dan hanya boleh mengubah status.
-        self.btn_hapus_pengiriman.hide()
-        self.btn_ubah_pengiriman.setText("Ubah Status")
-
         self._atur_tabel()
         self._hubungkan_sinyal()
         self.muat_semua_tabel()
 
     def _atur_tabel(self):
         # Tabel Produk (read-only)
-        self.tbl_produk.setColumnCount(7)
+        self.tbl_produk.setColumnCount(6)
         self.tbl_produk.setHorizontalHeaderLabels(
-            ["ID", "Nama Produk", "Jenis", "Warna", "Bahan", "Stok", "Info Produk"]
+            ["ID", "Nama Produk", "Jenis", "Warna", "Bahan", "Stok"]
         )
         self.tbl_produk.verticalHeader().setVisible(False)
         h_produk = self.tbl_produk.horizontalHeader()
         h_produk.setSectionResizeMode(QtWidgets.QHeaderView.ResizeToContents)
         h_produk.setSectionResizeMode(1, QtWidgets.QHeaderView.Stretch)
-        h_produk.setSectionResizeMode(6, QtWidgets.QHeaderView.Stretch)
 
         # Tabel Toko (read-only)
         self.tbl_toko.setColumnCount(4)
@@ -58,7 +49,7 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         h_toko.setSectionResizeMode(1, QtWidgets.QHeaderView.Stretch)
         h_toko.setSectionResizeMode(2, QtWidgets.QHeaderView.Stretch)
 
-        # Tabel Pengiriman (lihat, tambah, ubah status)
+        # Tabel Pengiriman (kelola penuh)
         self.tbl_pengiriman.setColumnCount(6)
         self.tbl_pengiriman.setHorizontalHeaderLabels(
             ["ID", "Nama Produk", "Toko Tujuan", "Tanggal", "Jumlah", "Status"]
@@ -77,9 +68,10 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         self.txt_cari_produk.returnPressed.connect(self.cari_produk)
         self.btn_reset_cari_produk.clicked.connect(self.reset_cari_produk)
 
-        # Pengiriman (lihat, tambah, ubah status)
+        # Pengiriman (kelola penuh)
         self.btn_tambah_pengiriman.clicked.connect(self.tambah_pengiriman)
         self.btn_ubah_pengiriman.clicked.connect(self.ubah_pengiriman)
+        self.btn_hapus_pengiriman.clicked.connect(self.hapus_pengiriman)
 
     def muat_semua_tabel(self):
         self.tampil_tabel_produk()
@@ -105,7 +97,6 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
                 hijab.get_warna(),
                 hijab.get_bahan(),
                 str(hijab.get_stok()),
-                hijab.info(),
             ]
             for col, teks in enumerate(nilai):
                 self.tbl_produk.setItem(row, col, QtWidgets.QTableWidgetItem(teks))
@@ -183,10 +174,10 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         row = self.tbl_pengiriman.currentRow()
         if row < 0:
             QtWidgets.QMessageBox.warning(
-                self, "Peringatan", "Pilih baris pengiriman yang statusnya akan diubah!"
+                self, "Peringatan", "Pilih baris pengiriman terlebih dahulu!"
             )
             return
-        dialog = Dialog_ubah_status_pengiriman(
+        dialog = Dialog_ubah_pengiriman(
             id_pengiriman=self.tbl_pengiriman.item(row, 0).text(),
             id_produk=self.tbl_pengiriman.item(row, 1).data(QtCore.Qt.UserRole),
             id_toko=self.tbl_pengiriman.item(row, 2).data(QtCore.Qt.UserRole),
@@ -198,6 +189,30 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         if dialog.exec_() == QtWidgets.QDialog.Accepted:
             self.tampil_tabel_pengiriman()
             self.tampil_tabel_produk()
+
+    def hapus_pengiriman(self):
+        row = self.tbl_pengiriman.currentRow()
+        if row < 0:
+            QtWidgets.QMessageBox.warning(
+                self, "Peringatan", "Pilih baris pengiriman yang akan dihapus!"
+            )
+            return
+        id_pengiriman = int(self.tbl_pengiriman.item(row, 0).text())
+        reply = QtWidgets.QMessageBox.question(
+            self,
+            "Konfirmasi",
+            "Yakin ingin menghapus data pengiriman ini? Stok produk akan dikembalikan.",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+            QtWidgets.QMessageBox.No,
+        )
+        if reply == QtWidgets.QMessageBox.Yes:
+            sukses, pesan = Pengiriman.delete_data(id_pengiriman)
+            if sukses:
+                QtWidgets.QMessageBox.information(self, "Sukses", pesan)
+                self.tampil_tabel_pengiriman()
+                self.tampil_tabel_produk()
+            else:
+                QtWidgets.QMessageBox.warning(self, "Gagal", pesan)
 
     def logout(self):
         reply = QtWidgets.QMessageBox.question(
