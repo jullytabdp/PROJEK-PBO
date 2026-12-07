@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1040</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>560</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Dashboard Staf Gudang - Sistem Gudang dan Distribusi Hijab</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #f3f5f8;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+QFrame#frm_header {
+    background-color: #16324f;
+    border-radius: 8px;
+}
+QLabel#lbl_app_title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+QLabel#lbl_user_info {
+    color: #d7e6f5;
+    font-size: 12px;
+    font-weight: 600;
+}
+QPushButton#btn_logout {
+    background-color: #c0392b;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 14px;
+    font-weight: bold;
+}
+QPushButton#btn_logout:hover {
+    background-color: #a93226;
+}
+QTabWidget::pane {
+    border: 1px solid #d5dde5;
+    border-radius: 6px;
+    background-color: #ffffff;
+    padding: 8px;
+}
+QTabBar::tab {
+    background-color: #e4ebf2;
+    color: #16324f;
+    padding: 8px 18px;
+    margin-right: 4px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    font-weight: 600;
+}
+QTabBar::tab:selected {
+    background-color: #2f6690;
+    color: #ffffff;
+}
+QLineEdit {
+    padding: 6px 8px;
+    border: 1px solid #c9d4e0;
+    border-radius: 4px;
+    background-color: #ffffff;
+    min-height: 24px;
+}
+QPushButton {
+    background-color: #2f6690;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 16px;
+    font-weight: 600;
+    min-height: 26px;
+}
+QPushButton:hover {
+    background-color: #245073;
+}
+QPushButton#btn_hapus_pengiriman {
+    background-color: #c0392b;
+}
+QPushButton#btn_hapus_pengiriman:hover {
+    background-color: #a93226;
+}
+QPushButton#btn_reset_cari_produk {
+    background-color: #6c7a89;
+}
+QPushButton#btn_reset_cari_produk:hover {
+    background-color: #56626e;
+}
+QTableWidget {
+    border: 1px solid #d5dde5;
+    gridline-color: #e6ecf2;
+    selection-background-color: #d6e7f5;
+    selection-color: #16324f;
+}
+QHeaderView::section {
+    background-color: #eef3f8;
+    color: #16324f;
+    padding: 6px;
+    border: 1px solid #d5dde5;
+    font-weight: bold;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>14</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>14</number>
+    </property>
+    <property name="bottomMargin">
+     <number>12</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="frm_header">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>54</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout_header">
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lbl_app_title">
+         <property name="text">
+          <string>Dashboard Staf Gudang — Gudang dan Distribusi Hijab</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_header">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_user_info">
+         <property name="text">
+          <string>StafGudang</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_logout">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Logout</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tab_widget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_produk">
+       <attribute name="title">
+        <string>Data Produk</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_produk">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_cari_produk">
+          <item>
+           <widget class="QLineEdit" name="txt_cari_produk">
+            <property name="placeholderText">
+             <string>Cari nama, jenis, warna, atau bahan hijab...</string>
+            </property>
+            <property name="clearButtonEnabled">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_cari_produk">
+            <property name="text">
+             <string>Cari</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_reset_cari_produk">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tbl_produk">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_toko">
+       <attribute name="title">
+        <string>Data Toko</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_toko">
+        <item>
+         <widget class="QTableWidget" name="tbl_toko">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_pengiriman">
+       <attribute name="title">
+        <string>Data Pengiriman</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_pengiriman">
+        <item>
+         <widget class="QTableWidget" name="tbl_pengiriman">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_btn_pengiriman">
+          <item>
+           <widget class="QPushButton" name="btn_tambah_pengiriman">
+            <property name="text">
+             <string>Tambah Pengiriman</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_ubah_pengiriman">
+            <property name="text">
+             <string>Ubah Pengiriman</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_hapus_pengiriman">
+            <property name="text">
+             <string>Hapus Pengiriman</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_pengiriman">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
