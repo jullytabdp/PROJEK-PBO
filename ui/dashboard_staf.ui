@@ -58,16 +58,21 @@ QTabWidget::pane {
 QTabBar::tab {
     background-color: #e4ebf2;
     color: #16324f;
-    padding: 8px 18px;
-    margin-right: 4px;
+    min-width: 205px;
+    min-height: 38px;
+    padding: 8px 20px;
+    margin-right: 5px;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
+    font-size: 10pt;
     font-weight: 600;
 }
+
 QTabBar::tab:selected {
     background-color: #2f6690;
     color: #ffffff;
 }
+
 QLineEdit {
     padding: 6px 8px;
     border: 1px solid #c9d4e0;

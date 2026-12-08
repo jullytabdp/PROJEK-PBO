@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'C:\Users\user\.gemini\antigravity\scratch\gudang_hijab_app\ui\dashboard_staf.ui'
+# Form implementation generated from reading ui file 'dashboard_staf.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -54,16 +54,21 @@ class Ui_MainWindow(object):
 "QTabBar::tab {\n"
 "    background-color: #e4ebf2;\n"
 "    color: #16324f;\n"
-"    padding: 8px 18px;\n"
-"    margin-right: 4px;\n"
+"    min-width: 205px;\n"
+"    min-height: 38px;\n"
+"    padding: 8px 20px;\n"
+"    margin-right: 5px;\n"
 "    border-top-left-radius: 6px;\n"
 "    border-top-right-radius: 6px;\n"
+"    font-size: 10pt;\n"
 "    font-weight: 600;\n"
 "}\n"
+"\n"
 "QTabBar::tab:selected {\n"
 "    background-color: #2f6690;\n"
 "    color: #ffffff;\n"
 "}\n"
+"\n"
 "QLineEdit {\n"
 "    padding: 6px 8px;\n"
 "    border: 1px solid #c9d4e0;\n"
