@@ -20,105 +20,143 @@
    <string>Dashboard Admin - Sistem Gudang dan Distribusi Hijab</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QMainWindow {
+   <string notr="true">
+QMainWindow {
     background-color: #f3f5f8;
     font-family: "Segoe UI", Arial, sans-serif;
 }
+
 QFrame#frm_header {
     background-color: #16324f;
     border-radius: 8px;
 }
+
 QLabel#lbl_app_title {
     color: #ffffff;
     font-size: 16px;
     font-weight: bold;
 }
+
 QLabel#lbl_user_info {
     color: #d7e6f5;
     font-size: 12px;
     font-weight: 600;
 }
+
 QPushButton#btn_logout {
     background-color: #c0392b;
     color: #ffffff;
     border: none;
     border-radius: 5px;
-    padding: 6px 14px;
+    padding: 8px 18px;
+    min-width: 75px;
+    min-height: 34px;
     font-weight: bold;
 }
+
 QPushButton#btn_logout:hover {
     background-color: #a93226;
 }
+
 QTabWidget::pane {
     border: 1px solid #d5dde5;
     border-radius: 6px;
     background-color: #ffffff;
     padding: 8px;
 }
+
 QTabBar::tab {
     background-color: #e4ebf2;
     color: #16324f;
-    padding: 8px 18px;
-    margin-right: 4px;
+    min-width: 205px;
+    min-height: 38px;
+    padding: 8px 20px;
+    margin-right: 5px;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
+    font-size: 10pt;
     font-weight: 600;
 }
+
 QTabBar::tab:selected {
     background-color: #2f6690;
     color: #ffffff;
 }
+
 QLineEdit {
-    padding: 6px 8px;
+    padding: 7px 10px;
     border: 1px solid #c9d4e0;
-    border-radius: 4px;
+    border-radius: 5px;
     background-color: #ffffff;
-    min-height: 24px;
+    min-height: 30px;
+    font-size: 10pt;
 }
+
+QLineEdit:focus {
+    border: 1px solid #2f6690;
+}
+
 QPushButton {
     background-color: #2f6690;
     color: #ffffff;
     border: none;
-    border-radius: 4px;
-    padding: 7px 16px;
+    border-radius: 5px;
+    padding: 8px 14px;
+    font-size: 10pt;
     font-weight: 600;
-    min-height: 26px;
+    min-width: 130px;
+    min-height: 36px;
 }
+
 QPushButton:hover {
     background-color: #245073;
 }
+
 QPushButton#btn_hapus_produk,
 QPushButton#btn_hapus_toko,
 QPushButton#btn_hapus_pengiriman,
 QPushButton#btn_hapus_pengguna {
     background-color: #c0392b;
 }
+
 QPushButton#btn_hapus_produk:hover,
 QPushButton#btn_hapus_toko:hover,
 QPushButton#btn_hapus_pengiriman:hover,
 QPushButton#btn_hapus_pengguna:hover {
     background-color: #a93226;
 }
+
 QPushButton#btn_reset_cari_produk {
     background-color: #6c7a89;
+    min-width: 75px;
 }
+
 QPushButton#btn_reset_cari_produk:hover {
     background-color: #56626e;
 }
+
+QPushButton#btn_cari_produk {
+    min-width: 75px;
+}
+
 QTableWidget {
     border: 1px solid #d5dde5;
     gridline-color: #e6ecf2;
     selection-background-color: #d6e7f5;
     selection-color: #16324f;
+    font-size: 10pt;
 }
+
 QHeaderView::section {
     background-color: #eef3f8;
     color: #16324f;
-    padding: 6px;
+    padding: 8px;
     border: 1px solid #d5dde5;
     font-weight: bold;
-}</string>
+}
+   </string>
   </property>
+
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_main">
     <property name="spacing">
@@ -136,6 +174,7 @@ QHeaderView::section {
     <property name="bottomMargin">
      <number>12</number>
     </property>
+
     <item>
      <widget class="QFrame" name="frm_header">
       <property name="minimumSize">
@@ -191,11 +230,14 @@ QHeaderView::section {
       </layout>
      </widget>
     </item>
+
     <item>
      <widget class="QTabWidget" name="tab_widget">
       <property name="currentIndex">
        <number>0</number>
       </property>
+
+      <!-- TAB PRODUK -->
       <widget class="QWidget" name="tab_produk">
        <attribute name="title">
         <string>Data Produk</string>
@@ -247,6 +289,9 @@ QHeaderView::section {
         </item>
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_btn_produk">
+          <property name="spacing">
+           <number>10</number>
+          </property>
           <item>
            <widget class="QPushButton" name="btn_tambah_produk">
             <property name="text">
@@ -285,6 +330,8 @@ QHeaderView::section {
         </item>
        </layout>
       </widget>
+
+      <!-- TAB TOKO -->
       <widget class="QWidget" name="tab_toko">
        <attribute name="title">
         <string>Data Toko</string>
@@ -308,6 +355,9 @@ QHeaderView::section {
         </item>
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_btn_toko">
+          <property name="spacing">
+           <number>10</number>
+          </property>
           <item>
            <widget class="QPushButton" name="btn_tambah_toko">
             <property name="text">
@@ -346,6 +396,8 @@ QHeaderView::section {
         </item>
        </layout>
       </widget>
+
+      <!-- TAB PENGIRIMAN -->
       <widget class="QWidget" name="tab_pengiriman">
        <attribute name="title">
         <string>Data Pengiriman</string>
@@ -369,6 +421,9 @@ QHeaderView::section {
         </item>
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_btn_pengiriman">
+          <property name="spacing">
+           <number>10</number>
+          </property>
           <item>
            <widget class="QPushButton" name="btn_tambah_pengiriman">
             <property name="text">
@@ -407,6 +462,8 @@ QHeaderView::section {
         </item>
        </layout>
       </widget>
+
+      <!-- TAB PENGGUNA -->
       <widget class="QWidget" name="tab_pengguna">
        <attribute name="title">
         <string>Data Pengguna</string>
@@ -430,6 +487,9 @@ QHeaderView::section {
         </item>
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_btn_pengguna">
+          <property name="spacing">
+           <number>10</number>
+          </property>
           <item>
            <widget class="QPushButton" name="btn_tambah_pengguna">
             <property name="text">
@@ -468,10 +528,12 @@ QHeaderView::section {
         </item>
        </layout>
       </widget>
+
      </widget>
     </item>
    </layout>
   </widget>
+
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources/>

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'C:\Users\user\.gemini\antigravity\scratch\gudang_hijab_app\ui\dashboard_admin.ui'
+# Form implementation generated from reading ui file 'dashboard_admin.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -16,104 +16,141 @@ class Ui_MainWindow(object):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(1040, 660)
         MainWindow.setMinimumSize(QtCore.QSize(900, 560))
-        MainWindow.setStyleSheet("QMainWindow {\n"
+        MainWindow.setStyleSheet("\n"
+"QMainWindow {\n"
 "    background-color: #f3f5f8;\n"
 "    font-family: \"Segoe UI\", Arial, sans-serif;\n"
 "}\n"
+"\n"
 "QFrame#frm_header {\n"
 "    background-color: #16324f;\n"
 "    border-radius: 8px;\n"
 "}\n"
+"\n"
 "QLabel#lbl_app_title {\n"
 "    color: #ffffff;\n"
 "    font-size: 16px;\n"
 "    font-weight: bold;\n"
 "}\n"
+"\n"
 "QLabel#lbl_user_info {\n"
 "    color: #d7e6f5;\n"
 "    font-size: 12px;\n"
 "    font-weight: 600;\n"
 "}\n"
+"\n"
 "QPushButton#btn_logout {\n"
 "    background-color: #c0392b;\n"
 "    color: #ffffff;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 6px 14px;\n"
+"    padding: 8px 18px;\n"
+"    min-width: 75px;\n"
+"    min-height: 34px;\n"
 "    font-weight: bold;\n"
 "}\n"
+"\n"
 "QPushButton#btn_logout:hover {\n"
 "    background-color: #a93226;\n"
 "}\n"
+"\n"
 "QTabWidget::pane {\n"
 "    border: 1px solid #d5dde5;\n"
 "    border-radius: 6px;\n"
 "    background-color: #ffffff;\n"
 "    padding: 8px;\n"
 "}\n"
+"\n"
 "QTabBar::tab {\n"
 "    background-color: #e4ebf2;\n"
 "    color: #16324f;\n"
-"    padding: 8px 18px;\n"
-"    margin-right: 4px;\n"
+"    min-width: 205px;\n"
+"    min-height: 38px;\n"
+"    padding: 8px 20px;\n"
+"    margin-right: 5px;\n"
 "    border-top-left-radius: 6px;\n"
 "    border-top-right-radius: 6px;\n"
+"    font-size: 10pt;\n"
 "    font-weight: 600;\n"
 "}\n"
+"\n"
 "QTabBar::tab:selected {\n"
 "    background-color: #2f6690;\n"
 "    color: #ffffff;\n"
 "}\n"
+"\n"
 "QLineEdit {\n"
-"    padding: 6px 8px;\n"
+"    padding: 7px 10px;\n"
 "    border: 1px solid #c9d4e0;\n"
-"    border-radius: 4px;\n"
+"    border-radius: 5px;\n"
 "    background-color: #ffffff;\n"
-"    min-height: 24px;\n"
+"    min-height: 30px;\n"
+"    font-size: 10pt;\n"
 "}\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 1px solid #2f6690;\n"
+"}\n"
+"\n"
 "QPushButton {\n"
 "    background-color: #2f6690;\n"
 "    color: #ffffff;\n"
 "    border: none;\n"
-"    border-radius: 4px;\n"
-"    padding: 7px 16px;\n"
+"    border-radius: 5px;\n"
+"    padding: 8px 14px;\n"
+"    font-size: 10pt;\n"
 "    font-weight: 600;\n"
-"    min-height: 26px;\n"
+"    min-width: 130px;\n"
+"    min-height: 36px;\n"
 "}\n"
+"\n"
 "QPushButton:hover {\n"
 "    background-color: #245073;\n"
 "}\n"
+"\n"
 "QPushButton#btn_hapus_produk,\n"
 "QPushButton#btn_hapus_toko,\n"
 "QPushButton#btn_hapus_pengiriman,\n"
 "QPushButton#btn_hapus_pengguna {\n"
 "    background-color: #c0392b;\n"
 "}\n"
+"\n"
 "QPushButton#btn_hapus_produk:hover,\n"
 "QPushButton#btn_hapus_toko:hover,\n"
 "QPushButton#btn_hapus_pengiriman:hover,\n"
 "QPushButton#btn_hapus_pengguna:hover {\n"
 "    background-color: #a93226;\n"
 "}\n"
+"\n"
 "QPushButton#btn_reset_cari_produk {\n"
 "    background-color: #6c7a89;\n"
+"    min-width: 75px;\n"
 "}\n"
+"\n"
 "QPushButton#btn_reset_cari_produk:hover {\n"
 "    background-color: #56626e;\n"
 "}\n"
+"\n"
+"QPushButton#btn_cari_produk {\n"
+"    min-width: 75px;\n"
+"}\n"
+"\n"
 "QTableWidget {\n"
 "    border: 1px solid #d5dde5;\n"
 "    gridline-color: #e6ecf2;\n"
 "    selection-background-color: #d6e7f5;\n"
 "    selection-color: #16324f;\n"
+"    font-size: 10pt;\n"
 "}\n"
+"\n"
 "QHeaderView::section {\n"
 "    background-color: #eef3f8;\n"
 "    color: #16324f;\n"
-"    padding: 6px;\n"
+"    padding: 8px;\n"
 "    border: 1px solid #d5dde5;\n"
 "    font-weight: bold;\n"
-"}")
+"}\n"
+"   ")
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout_main = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -168,6 +205,7 @@ class Ui_MainWindow(object):
         self.tbl_produk.setRowCount(0)
         self.verticalLayout_produk.addWidget(self.tbl_produk)
         self.horizontalLayout_btn_produk = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_btn_produk.setSpacing(10)
         self.horizontalLayout_btn_produk.setObjectName("horizontalLayout_btn_produk")
         self.btn_tambah_produk = QtWidgets.QPushButton(self.tab_produk)
         self.btn_tambah_produk.setObjectName("btn_tambah_produk")
@@ -196,6 +234,7 @@ class Ui_MainWindow(object):
         self.tbl_toko.setRowCount(0)
         self.verticalLayout_toko.addWidget(self.tbl_toko)
         self.horizontalLayout_btn_toko = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_btn_toko.setSpacing(10)
         self.horizontalLayout_btn_toko.setObjectName("horizontalLayout_btn_toko")
         self.btn_tambah_toko = QtWidgets.QPushButton(self.tab_toko)
         self.btn_tambah_toko.setObjectName("btn_tambah_toko")
@@ -224,6 +263,7 @@ class Ui_MainWindow(object):
         self.tbl_pengiriman.setRowCount(0)
         self.verticalLayout_pengiriman.addWidget(self.tbl_pengiriman)
         self.horizontalLayout_btn_pengiriman = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_btn_pengiriman.setSpacing(10)
         self.horizontalLayout_btn_pengiriman.setObjectName("horizontalLayout_btn_pengiriman")
         self.btn_tambah_pengiriman = QtWidgets.QPushButton(self.tab_pengiriman)
         self.btn_tambah_pengiriman.setObjectName("btn_tambah_pengiriman")
@@ -252,6 +292,7 @@ class Ui_MainWindow(object):
         self.tbl_pengguna.setRowCount(0)
         self.verticalLayout_pengguna.addWidget(self.tbl_pengguna)
         self.horizontalLayout_btn_pengguna = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_btn_pengguna.setSpacing(10)
         self.horizontalLayout_btn_pengguna.setObjectName("horizontalLayout_btn_pengguna")
         self.btn_tambah_pengguna = QtWidgets.QPushButton(self.tab_pengguna)
         self.btn_tambah_pengguna.setObjectName("btn_tambah_pengguna")
