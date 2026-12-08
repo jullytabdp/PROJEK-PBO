@@ -42,7 +42,6 @@ class Dialog_tambah_pengiriman(
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setupUi(self)
-        self.setMinimumWidth(520)
         self.date_pengiriman.setDate(QtCore.QDate.currentDate())
         self._isi_combo_relasi()
 
@@ -94,7 +93,6 @@ class Dialog_ubah_pengiriman(
     ):
         super().__init__(parent)
         self.setupUi(self)
-        self.setMinimumWidth(520)
         self.id_pengiriman = int(id_pengiriman)
         self._isi_combo_relasi()
 
@@ -140,6 +138,34 @@ class Dialog_ubah_pengiriman(
             status=status,
         )
         sukses, pesan = pengiriman.update_data()
+        if sukses:
+            QtWidgets.QMessageBox.information(self, "Sukses", pesan)
+            self.accept()
+        else:
+            QtWidgets.QMessageBox.warning(self, "Gagal", pesan)
+
+
+class Dialog_ubah_status_pengiriman(Dialog_ubah_pengiriman):
+    """Dialog khusus Staf Gudang: hanya status yang boleh diubah.
+
+    Memakai ulang form ubah pengiriman, tetapi produk, toko, tanggal, dan
+    jumlah dikunci. Penyimpanan memanggil Pengiriman.ubah_status().
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.setWindowTitle("Ubah Status Pengiriman")
+        for widget in (
+            self.cmb_produk_pengiriman,
+            self.cmb_toko_pengiriman,
+            self.date_pengiriman,
+            self.spin_jumlah_pengiriman,
+        ):
+            widget.setEnabled(False)
+
+    def ubah_data(self):
+        status = self.cmb_status_pengiriman.currentText()
+        sukses, pesan = Pengiriman.ubah_status(self.id_pengiriman, status)
         if sukses:
             QtWidgets.QMessageBox.information(self, "Sukses", pesan)
             self.accept()
