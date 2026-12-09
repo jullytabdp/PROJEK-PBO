@@ -14,8 +14,11 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(760, 620)
+        Dialog.resize(850, 620)
+        Dialog.setMinimumSize(QtCore.QSize(850, 620))
         self.verticalLayout = QtWidgets.QVBoxLayout(Dialog)
+        self.verticalLayout.setContentsMargins(12, 12, 12, 12)
+        self.verticalLayout.setSpacing(10)
         self.verticalLayout.setObjectName("verticalLayout")
         self.formLayout = QtWidgets.QFormLayout()
         self.formLayout.setObjectName("formLayout")
@@ -46,19 +49,31 @@ class Ui_Dialog(object):
         self.lbl_item.setObjectName("lbl_item")
         self.verticalLayout.addWidget(self.lbl_item)
         self.itemLayout = QtWidgets.QHBoxLayout()
+        self.itemLayout.setSpacing(8)
         self.itemLayout.setObjectName("itemLayout")
         self.cmb_produk_pengiriman = QtWidgets.QComboBox(Dialog)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(1)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.cmb_produk_pengiriman.sizePolicy().hasHeightForWidth())
+        self.cmb_produk_pengiriman.setSizePolicy(sizePolicy)
+        self.cmb_produk_pengiriman.setMinimumSize(QtCore.QSize(180, 40))
         self.cmb_produk_pengiriman.setObjectName("cmb_produk_pengiriman")
         self.itemLayout.addWidget(self.cmb_produk_pengiriman)
         self.spin_jumlah_pengiriman = QtWidgets.QSpinBox(Dialog)
+        self.spin_jumlah_pengiriman.setMinimumSize(QtCore.QSize(75, 40))
+        self.spin_jumlah_pengiriman.setMaximumSize(QtCore.QSize(75, 40))
         self.spin_jumlah_pengiriman.setMinimum(1)
         self.spin_jumlah_pengiriman.setMaximum(100000)
         self.spin_jumlah_pengiriman.setObjectName("spin_jumlah_pengiriman")
         self.itemLayout.addWidget(self.spin_jumlah_pengiriman)
         self.lbl_stok = QtWidgets.QLabel(Dialog)
+        self.lbl_stok.setMinimumSize(QtCore.QSize(125, 40))
         self.lbl_stok.setObjectName("lbl_stok")
         self.itemLayout.addWidget(self.lbl_stok)
         self.btn_tambah_item = QtWidgets.QPushButton(Dialog)
+        self.btn_tambah_item.setMinimumSize(QtCore.QSize(200, 45))
+        self.btn_tambah_item.setMaximumSize(QtCore.QSize(200, 45))
         self.btn_tambah_item.setObjectName("btn_tambah_item")
         self.itemLayout.addWidget(self.btn_tambah_item)
         self.verticalLayout.addLayout(self.itemLayout)
@@ -75,17 +90,35 @@ class Ui_Dialog(object):
         item = QtWidgets.QTableWidgetItem()
         self.tbl_item.setHorizontalHeaderItem(3, item)
         self.verticalLayout.addWidget(self.tbl_item)
-        self.btn_hapus_item = QtWidgets.QPushButton(Dialog)
-        self.btn_hapus_item.setObjectName("btn_hapus_item")
-        self.verticalLayout.addWidget(self.btn_hapus_item)
         self.buttonLayout = QtWidgets.QHBoxLayout()
+        self.buttonLayout.setSpacing(8)
         self.buttonLayout.setObjectName("buttonLayout")
+        self.btn_hapus_item = QtWidgets.QPushButton(Dialog)
+        self.btn_hapus_item.setMinimumSize(QtCore.QSize(200, 45))
+        self.btn_hapus_item.setStyleSheet("QPushButton {\n"
+" background-color: #dc3545;\n"
+" color: white;\n"
+" font-weight: bold;\n"
+" border: none;\n"
+" border-radius: 5px;\n"
+" padding: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+" background-color: #bb2d3b;\n"
+"}\n"
+"QPushButton:pressed {\n"
+" background-color: #a52834;\n"
+"}")
+        self.btn_hapus_item.setObjectName("btn_hapus_item")
+        self.buttonLayout.addWidget(self.btn_hapus_item)
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.buttonLayout.addItem(spacerItem)
         self.btn_simpan = QtWidgets.QPushButton(Dialog)
+        self.btn_simpan.setMinimumSize(QtCore.QSize(190, 45))
         self.btn_simpan.setObjectName("btn_simpan")
         self.buttonLayout.addWidget(self.btn_simpan)
         self.btn_batal = QtWidgets.QPushButton(Dialog)
+        self.btn_batal.setMinimumSize(QtCore.QSize(100, 45))
         self.btn_batal.setObjectName("btn_batal")
         self.buttonLayout.addWidget(self.btn_batal)
         self.verticalLayout.addLayout(self.buttonLayout)
@@ -105,7 +138,7 @@ class Ui_Dialog(object):
         self.cmb_status_pengiriman.setItemText(2, _translate("Dialog", "Selesai"))
         self.lbl_item.setText(_translate("Dialog", "Daftar Item Produk"))
         self.lbl_stok.setText(_translate("Dialog", "Stok tersedia: -"))
-        self.btn_tambah_item.setText(_translate("Dialog", "+ Tambah Produk"))
+        self.btn_tambah_item.setText(_translate("Dialog", "Tambah Produk"))
         item = self.tbl_item.horizontalHeaderItem(0)
         item.setText(_translate("Dialog", "ID Produk"))
         item = self.tbl_item.horizontalHeaderItem(1)
