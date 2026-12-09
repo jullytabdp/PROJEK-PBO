@@ -24,6 +24,18 @@
    <property name="spacing">
     <number>10</number>
    </property>
+   <property name="leftMargin">
+    <number>12</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>12</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
 
    <item>
     <layout class="QFormLayout" name="formLayout">
@@ -110,7 +122,7 @@
        <property name="minimumSize">
         <size>
          <width>180</width>
-         <height>0</height>
+         <height>40</height>
         </size>
        </property>
       </widget>
@@ -121,13 +133,13 @@
        <property name="minimumSize">
         <size>
          <width>75</width>
-         <height>0</height>
+         <height>40</height>
         </size>
        </property>
        <property name="maximumSize">
         <size>
          <width>75</width>
-         <height>16777215</height>
+         <height>40</height>
         </size>
        </property>
        <property name="minimum">
@@ -144,7 +156,7 @@
        <property name="minimumSize">
         <size>
          <width>125</width>
-         <height>0</height>
+         <height>40</height>
         </size>
        </property>
        <property name="text">
@@ -157,13 +169,13 @@
       <widget class="QPushButton" name="btn_tambah_item">
        <property name="minimumSize">
         <size>
-         <width>190</width>
+         <width>220</width>
          <height>45</height>
         </size>
        </property>
        <property name="maximumSize">
         <size>
-         <width>190</width>
+         <width>220</width>
          <height>45</height>
         </size>
        </property>
@@ -207,21 +219,41 @@
    </item>
 
    <item>
-    <widget class="QPushButton" name="btn_hapus_item">
-     <property name="minimumSize">
-      <size>
-       <width>0</width>
-       <height>45</height>
-      </size>
-     </property>
-     <property name="text">
-      <string>Hapus Produk Terpilih</string>
-     </property>
-    </widget>
-   </item>
-
-   <item>
     <layout class="QHBoxLayout" name="buttonLayout">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+
+     <item>
+      <widget class="QPushButton" name="btn_hapus_item">
+       <property name="minimumSize">
+        <size>
+         <width>200</width>
+         <height>45</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+ background-color: #dc3545;
+ color: white;
+ font-weight: bold;
+ border: none;
+ border-radius: 5px;
+ padding: 8px;
+}
+QPushButton:hover {
+ background-color: #bb2d3b;
+}
+QPushButton:pressed {
+ background-color: #a52834;
+}</string>
+       </property>
+       <property name="text">
+        <string>Hapus Produk Terpilih</string>
+       </property>
+      </widget>
+     </item>
+
      <item>
       <spacer name="horizontalSpacer">
        <property name="orientation">
