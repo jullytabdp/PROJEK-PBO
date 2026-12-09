@@ -134,6 +134,9 @@ class Hijab(Produk):
             id_toko=row["id_toko"],
         )
 
+
+#   ---------------- CRUD MASTER DATA PRODUK ------------------------------
+
     @staticmethod
     def select_all():
         """Mengambil seluruh data produk hijab dari database."""

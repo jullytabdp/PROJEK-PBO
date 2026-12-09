@@ -79,6 +79,10 @@ class Toko:
             validasi=False,
         )
 
+
+#   ---------------- CRUD MASTER DATA TOKO ------------------------------
+
+
     @staticmethod
     def select_data():
         """Mengambil seluruh data toko dari database."""
