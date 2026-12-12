@@ -190,6 +190,27 @@ ALTER TABLE `pengiriman`
 --
 ALTER TABLE `produk`
   ADD CONSTRAINT `fk_produk_toko` FOREIGN KEY (`id_toko`) REFERENCES `toko` (`id_toko`);
+-- --------------------------------------------------------
+-- Struktur tabel `detail_pengiriman` (satu pengiriman dapat berisi banyak produk)
+-- --------------------------------------------------------
+
+CREATE TABLE `detail_pengiriman` (
+  `id_detail` int NOT NULL AUTO_INCREMENT,
+  `id_pengiriman` int NOT NULL,
+  `id_produk` int NOT NULL,
+  `jumlah` int NOT NULL,
+  PRIMARY KEY (`id_detail`),
+  KEY `fk_detail_pengiriman` (`id_pengiriman`),
+  KEY `fk_detail_produk` (`id_produk`),
+  CONSTRAINT `fk_detail_pengiriman` FOREIGN KEY (`id_pengiriman`) REFERENCES `pengiriman` (`id_pengiriman`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_detail_produk` FOREIGN KEY (`id_produk`) REFERENCES `produk` (`id_produk`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO `detail_pengiriman` (`id_detail`, `id_pengiriman`, `id_produk`, `jumlah`) VALUES
+(1, 1, 1, 30),
+(2, 2, 2, 20);
+
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

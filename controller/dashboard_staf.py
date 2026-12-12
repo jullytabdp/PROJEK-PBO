@@ -1,4 +1,3 @@
-
 """Controller halaman Dashboard Staf Gudang.
 
 Hak akses: lihat/cari Produk, lihat Toko, serta lihat, tambah,
@@ -11,6 +10,7 @@ from controller.dialog_pengiriman import (
     Dialog_tambah_pengiriman,
     Dialog_ubah_status_pengiriman,
 )
+from controller.dialog_detail_pengiriman import DetailPengirimanDialog
 
 from model.Pengiriman import Pengiriman
 from model.Produk import Hijab
@@ -40,20 +40,20 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         self.btn_ubah_pengiriman.setText("Ubah Status")
 
         self._atur_tabel()
+        self._buat_tombol_lihat_detail()
         self._hubungkan_sinyal()
         self.muat_semua_tabel()
 
     def _atur_tabel(self):
         # Tabel Produk (read-only)
-        self.tbl_produk.setColumnCount(7)
+        self.tbl_produk.setColumnCount(6)
         self.tbl_produk.setHorizontalHeaderLabels([
             "ID",
             "Nama Produk",
             "Jenis",
             "Warna",
             "Bahan",
-            "Stok",
-            "Info Produk"
+            "Stok"
         ])
 
         self.tbl_produk.verticalHeader().setVisible(False)
@@ -64,10 +64,6 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         )
         h_produk.setSectionResizeMode(
             1,
-            QtWidgets.QHeaderView.Stretch
-        )
-        h_produk.setSectionResizeMode(
-            6,
             QtWidgets.QHeaderView.Stretch
         )
 
@@ -121,6 +117,32 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
             QtWidgets.QHeaderView.Stretch
         )
 
+    # ---------------- TOMBOL LIHAT DETAIL (dibuat lewat kode) ----------------
+
+    def _buat_tombol_lihat_detail(self):
+        """Membuat tombol 'Lihat Detail' di baris tombol pengiriman
+        tanpa mengubah file ui."""
+        induk = getattr(self, "tab_pengiriman", self)
+
+        self.btn_lihat_pengiriman = QtWidgets.QPushButton(
+            "Lihat Detail",
+            induk
+        )
+        self.btn_lihat_pengiriman.setCursor(
+            QtCore.Qt.PointingHandCursor
+        )
+
+        layout = getattr(self, "horizontalLayout_btn_pengiriman", None)
+
+        if layout is not None:
+            idx = layout.indexOf(self.btn_ubah_pengiriman)
+            layout.insertWidget(idx + 1, self.btn_lihat_pengiriman)
+        else:
+            # Cadangan jika nama layout di file ui berbeda.
+            layout_induk = induk.layout()
+            if layout_induk is not None:
+                layout_induk.addWidget(self.btn_lihat_pengiriman)
+
     def _hubungkan_sinyal(self):
         self.btn_logout.clicked.connect(self.logout)
 
@@ -139,6 +161,12 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         )
         self.btn_ubah_pengiriman.clicked.connect(
             self.ubah_pengiriman
+        )
+        self.btn_lihat_pengiriman.clicked.connect(
+            self.lihat_detail_pengiriman
+        )
+        self.tbl_pengiriman.doubleClicked.connect(
+            self.lihat_detail_pengiriman
         )
 
     def muat_semua_tabel(self):
@@ -175,8 +203,7 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
                 hijab.get_jenis_produk(),
                 hijab.get_warna(),
                 hijab.get_bahan(),
-                str(hijab.get_stok()),
-                hijab.info(),
+                str(hijab.get_stok())
             ]
 
             for col, teks in enumerate(nilai):
@@ -351,6 +378,42 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
         if dialog.exec_() == QtWidgets.QDialog.Accepted:
             self.tampil_tabel_pengiriman()
             self.tampil_tabel_produk()
+
+    def lihat_detail_pengiriman(self):
+        row = self.tbl_pengiriman.currentRow()
+
+        if row < 0:
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Peringatan",
+                "Pilih baris pengiriman terlebih dahulu!"
+            )
+            return
+
+        id_pengiriman = int(
+            self.tbl_pengiriman.item(row, 0).text()
+        )
+
+        try:
+            detail = Pengiriman.select_detail_lengkap(id_pengiriman)
+
+        except Exception as err:
+            QtWidgets.QMessageBox.critical(
+                self,
+                "Kesalahan Database",
+                f"Gagal memuat detail pengiriman: {err}"
+            )
+            return
+
+        info = {
+            "id": id_pengiriman,
+            "toko": self.tbl_pengiriman.item(row, 2).text(),
+            "tanggal": self.tbl_pengiriman.item(row, 3).text(),
+            "status": self.tbl_pengiriman.item(row, 5).text(),
+        }
+        items = [(d["nama_produk"], d["jumlah"]) for d in detail]
+
+        DetailPengirimanDialog(info, items, self).exec_()
 
     # ---------------- LOGOUT ----------------
 
