@@ -1,4 +1,3 @@
-
 """Controller halaman Dashboard Admin (mengelola Produk, Toko, Pengiriman, Pengguna)."""
 
 from PyQt5 import QtCore, QtWidgets
@@ -11,6 +10,7 @@ from controller.dialog_pengiriman import (
     Dialog_tambah_pengiriman,
     Dialog_ubah_pengiriman
 )
+from controller.dialog_detail_pengiriman import DetailPengirimanDialog
 from controller.dialog_produk import (
     Dialog_tambah_produk,
     Dialog_ubah_produk
@@ -45,6 +45,7 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
             )
 
         self._atur_tabel()
+        self._buat_tombol_lihat_detail()
         self._hubungkan_sinyal()
         self.muat_semua_tabel()
 
@@ -147,6 +148,23 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
             QtWidgets.QHeaderView.Stretch
         )
 
+    # ---------------- TOMBOL LIHAT DETAIL (dibuat lewat kode) ----------------
+
+    def _buat_tombol_lihat_detail(self):
+        """Membuat tombol 'Lihat Detail' sejajar dengan tombol pengiriman lain
+        tanpa mengubah file ui."""
+        self.btn_lihat_pengiriman = QtWidgets.QPushButton(
+            "Lihat Detail",
+            self.tab_pengiriman
+        )
+        self.btn_lihat_pengiriman.setCursor(
+            QtCore.Qt.PointingHandCursor
+        )
+
+        layout = self.horizontalLayout_btn_pengiriman
+        idx = layout.indexOf(self.btn_hapus_pengiriman)
+        layout.insertWidget(idx + 1, self.btn_lihat_pengiriman)
+
     # ---------------- HUBUNGKAN TOMBOL ----------------
 
     def _hubungkan_sinyal(self):
@@ -190,6 +208,12 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
         )
         self.btn_hapus_pengiriman.clicked.connect(
             self.hapus_pengiriman
+        )
+        self.btn_lihat_pengiriman.clicked.connect(
+            self.lihat_detail_pengiriman
+        )
+        self.tbl_pengiriman.doubleClicked.connect(
+            self.lihat_detail_pengiriman
         )
 
         # Pengguna
@@ -289,7 +313,11 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
             )
             return
 
+        id_produk_terpilih = int(self.tbl_produk.item(row, 0).text())
+        produk_db = Hijab.select_by_id(id_produk_terpilih)
+
         dialog = Dialog_ubah_produk(
+            id_toko=produk_db.get_id_toko() if produk_db else None,
             id_produk=self.tbl_produk.item(row, 0).text(),
             nama=self.tbl_produk.item(row, 1).text(),
             jenis=self.tbl_produk.item(row, 2).text(),
@@ -618,6 +646,42 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
                     "Gagal",
                     pesan
                 )
+
+    def lihat_detail_pengiriman(self):
+        row = self.tbl_pengiriman.currentRow()
+
+        if row < 0:
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Peringatan",
+                "Pilih baris pengiriman terlebih dahulu!"
+            )
+            return
+
+        id_pengiriman = int(
+            self.tbl_pengiriman.item(row, 0).text()
+        )
+
+        try:
+            detail = Pengiriman.select_detail_lengkap(id_pengiriman)
+
+        except Exception as err:
+            QtWidgets.QMessageBox.critical(
+                self,
+                "Kesalahan Database",
+                f"Gagal memuat detail pengiriman: {err}"
+            )
+            return
+
+        info = {
+            "id": id_pengiriman,
+            "toko": self.tbl_pengiriman.item(row, 2).text(),
+            "tanggal": self.tbl_pengiriman.item(row, 3).text(),
+            "status": self.tbl_pengiriman.item(row, 5).text(),
+        }
+        items = [(d["nama_produk"], d["jumlah"]) for d in detail]
+
+        DetailPengirimanDialog(info, items, self).exec_()
 
     # ==================================================
     # CRUD MASTER DATA PENGGUNA

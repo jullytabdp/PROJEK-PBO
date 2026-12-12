@@ -1,4 +1,3 @@
-
 """Dialog tambah dan ubah pengiriman dengan banyak produk."""
 
 from PyQt5 import QtCore, QtWidgets
@@ -14,6 +13,9 @@ from ui.ubah_pengiriman import Ui_Dialog as UbahPengirimanUI
 class _BaseDialogPengiriman:
 
     def _isi_combo_relasi(self):
+        # Jumlah awal tiap produk di pengiriman ini (dipakai saat ubah data).
+        self.jumlah_awal = {}
+
         try:
             self.daftar_produk = Hijab.select_all()
             daftar_toko = Toko.select_data()
@@ -57,10 +59,103 @@ class _BaseDialogPengiriman:
 
         if produk:
             self.lbl_stok.setText(
-                f'Stok tersedia: {produk.get_stok()}'
+                f'Stok tersedia: {self._stok_tersedia(id_produk)}'
             )
         else:
             self.lbl_stok.setText('Stok tersedia: -')
+
+    def _stok_tersedia(self, id_produk):
+        """Stok yang boleh dipakai pengiriman ini.
+
+        Saat ubah data, jumlah yang sudah tercatat di pengiriman ini
+        dihitung sebagai tersedia lagi, karena stoknya akan dikembalikan
+        sebelum dikurangi ulang.
+        """
+        produk = self.info_produk.get(int(id_produk))
+
+        if produk is None:
+            return 0
+
+        return produk.get_stok() + self.jumlah_awal.get(int(id_produk), 0)
+
+    def _pesan_stok_kurang(self, nama, tersedia, diminta):
+        QtWidgets.QMessageBox.warning(
+            self,
+            'Stok Tidak Cukup',
+            f'Stok {nama} tidak mencukupi.\n'
+            f'Tersedia {tersedia}, diminta {diminta}.'
+        )
+
+    def _set_jumlah(self, row, jumlah):
+        """Mengisi sel Jumlah tanpa memicu validasi ulang."""
+        self.tbl_item.blockSignals(True)
+        item = self.tbl_item.item(row, 2)
+        item.setText(str(jumlah))
+        item.setData(QtCore.Qt.UserRole, int(jumlah))
+        self.tbl_item.blockSignals(False)
+
+    def _buat_baris(self, id_produk, nama, jumlah):
+        """Menambah satu baris item. Hanya kolom Jumlah yang bisa diedit."""
+        self.tbl_item.blockSignals(True)
+
+        row = self.tbl_item.rowCount()
+        self.tbl_item.insertRow(row)
+
+        data = [
+            str(id_produk),
+            nama,
+            str(jumlah),
+            str(self._stok_tersedia(id_produk))
+        ]
+
+        for col, nilai in enumerate(data):
+            cell = QtWidgets.QTableWidgetItem(nilai)
+
+            if col == 2:
+                # Simpan nilai valid terakhir untuk dipulihkan jika input salah.
+                cell.setData(QtCore.Qt.UserRole, int(jumlah))
+            else:
+                cell.setFlags(cell.flags() & ~QtCore.Qt.ItemIsEditable)
+
+            self.tbl_item.setItem(row, col, cell)
+
+        self.tbl_item.blockSignals(False)
+
+    def _saat_item_berubah(self, item):
+        """Validasi saat kolom Jumlah diedit langsung di tabel."""
+        if item.column() != 2:
+            return
+
+        row = item.row()
+        id_produk = int(self.tbl_item.item(row, 0).text())
+        nama = self.tbl_item.item(row, 1).text()
+        sebelumnya = item.data(QtCore.Qt.UserRole)
+
+        try:
+            jumlah = int(item.text().strip())
+        except ValueError:
+            jumlah = 0
+
+        if jumlah <= 0:
+            QtWidgets.QMessageBox.warning(
+                self,
+                'Jumlah Tidak Valid',
+                'Jumlah harus berupa angka lebih dari 0.\n'
+                'Untuk menghapus produk, pilih baris lalu klik '
+                'Hapus Produk Terpilih.'
+            )
+            self._set_jumlah(row, sebelumnya)
+            return
+
+        tersedia = self._stok_tersedia(id_produk)
+
+        if jumlah > tersedia:
+            self._pesan_stok_kurang(nama, tersedia, jumlah)
+            self._set_jumlah(row, sebelumnya)
+            return
+
+        # Nilai valid: rapikan teks dan simpan sebagai nilai terakhir.
+        self._set_jumlah(row, jumlah)
 
     def _tambah_item(self):
         id_produk = self.cmb_produk_pengiriman.currentData()
@@ -70,6 +165,7 @@ class _BaseDialogPengiriman:
             return
 
         jumlah = self.spin_jumlah_pengiriman.value()
+        tersedia = self._stok_tersedia(id_produk)
 
         # Jika produk sudah ada di tabel, tambahkan jumlahnya.
         for row in range(self.tbl_item.rowCount()):
@@ -84,43 +180,30 @@ class _BaseDialogPengiriman:
 
                 jumlah_baru = jumlah_lama + jumlah
 
-                if jumlah_baru > produk.get_stok():
-                    QtWidgets.QMessageBox.warning(
-                        self,
-                        'Stok Tidak Cukup',
-                        'Jumlah melebihi stok tersedia.'
+                if jumlah_baru > tersedia:
+                    self._pesan_stok_kurang(
+                        produk.get_nama_produk(),
+                        tersedia,
+                        jumlah_baru
                     )
                     return
 
-                self.tbl_item.item(row, 2).setText(
-                    str(jumlah_baru)
-                )
+                self._set_jumlah(row, jumlah_baru)
                 return
 
-        if jumlah > produk.get_stok():
-            QtWidgets.QMessageBox.warning(
-                self,
-                'Stok Tidak Cukup',
-                'Jumlah melebihi stok tersedia.'
+        if jumlah > tersedia:
+            self._pesan_stok_kurang(
+                produk.get_nama_produk(),
+                tersedia,
+                jumlah
             )
             return
 
-        row = self.tbl_item.rowCount()
-        self.tbl_item.insertRow(row)
-
-        data = [
-            str(id_produk),
+        self._buat_baris(
+            id_produk,
             produk.get_nama_produk(),
-            str(jumlah),
-            str(produk.get_stok())
-        ]
-
-        for col, nilai in enumerate(data):
-            self.tbl_item.setItem(
-                row,
-                col,
-                QtWidgets.QTableWidgetItem(nilai)
-            )
+            jumlah
+        )
 
     def _hapus_item(self):
         row = self.tbl_item.currentRow()
@@ -153,6 +236,16 @@ class _BaseDialogPengiriman:
         )
 
         self.btn_batal.clicked.connect(self.reject)
+
+        # Kolom Jumlah bisa diedit langsung (klik dua kali pada sel).
+        self.tbl_item.setEditTriggers(
+            QtWidgets.QAbstractItemView.DoubleClicked
+            | QtWidgets.QAbstractItemView.EditKeyPressed
+        )
+        self.tbl_item.setToolTip(
+            'Klik dua kali pada kolom Jumlah untuk mengubahnya.'
+        )
+        self.tbl_item.itemChanged.connect(self._saat_item_berubah)
 
 
 class Dialog_tambah_pengiriman(
@@ -273,27 +366,28 @@ class Dialog_ubah_pengiriman(
             )
 
             for item in daftar_detail:
-                produk = self.info_produk.get(
-                    item['id_produk']
-                )
+                id_item = int(item['id_produk'])
+                produk = self.info_produk.get(id_item)
 
                 if produk:
-                    row = self.tbl_item.rowCount()
-                    self.tbl_item.insertRow(row)
+                    # Catat jumlah lama agar stok tersedia dihitung benar.
+                    self.jumlah_awal[id_item] = (
+                        self.jumlah_awal.get(id_item, 0)
+                        + int(item['jumlah'])
+                    )
 
-                    data = [
-                        str(item['id_produk']),
+            for item in daftar_detail:
+                id_item = int(item['id_produk'])
+                produk = self.info_produk.get(id_item)
+
+                if produk:
+                    self._buat_baris(
+                        id_item,
                         produk.get_nama_produk(),
-                        str(item['jumlah']),
-                        str(produk.get_stok())
-                    ]
+                        item['jumlah']
+                    )
 
-                    for col, nilai in enumerate(data):
-                        self.tbl_item.setItem(
-                            row,
-                            col,
-                            QtWidgets.QTableWidgetItem(nilai)
-                        )
+            self._tampilkan_stok()
 
         except Exception as err:
             QtWidgets.QMessageBox.critical(
@@ -358,8 +452,16 @@ class Dialog_ubah_status_pengiriman(Dialog_ubah_pengiriman):
             self.cmb_toko_pengiriman,
             self.date_pengiriman,
             self.spin_jumlah_pengiriman,
+            self.btn_tambah_item,
+            self.btn_hapus_item,
         ):
             widget.setEnabled(False)
+
+        # Staf tidak boleh mengedit jumlah item.
+        self.tbl_item.setEditTriggers(
+            QtWidgets.QAbstractItemView.NoEditTriggers
+        )
+        self.tbl_item.setToolTip('')
 
     def ubah_data(self):
         status = self.cmb_status_pengiriman.currentText()

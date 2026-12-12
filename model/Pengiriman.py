@@ -1,4 +1,3 @@
-
 """Model transaksi pengiriman dengan banyak produk dalam satu pengiriman."""
 
 from mysql.connector import Error
@@ -160,6 +159,31 @@ class Pengiriman:
                 FROM detail_pengiriman
                 WHERE id_pengiriman = %s
                 ORDER BY id_detail
+                """,
+                (id_pengiriman,)
+            )
+
+            return cur.fetchall()
+
+        finally:
+            cur.close()
+            conn.close()
+
+    @staticmethod
+    def select_detail_lengkap(id_pengiriman):
+        """Detail item pengiriman beserta nama produk (untuk dialog Lihat Detail)."""
+        conn = get_connection()
+        cur = conn.cursor(dictionary=True)
+
+        try:
+            cur.execute(
+                """
+                SELECT pr.nama_produk, dp.jumlah
+                FROM detail_pengiriman dp
+                JOIN produk pr
+                    ON pr.id_produk = dp.id_produk
+                WHERE dp.id_pengiriman = %s
+                ORDER BY dp.id_detail
                 """,
                 (id_pengiriman,)
             )

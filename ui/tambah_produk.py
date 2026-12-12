@@ -14,7 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(420, 280)
+        Dialog.resize(420, 330)
         self.verticalLayout = QtWidgets.QVBoxLayout(Dialog)
         self.verticalLayout.setObjectName("verticalLayout")
         self.formLayout = QtWidgets.QFormLayout()
@@ -57,6 +57,12 @@ class Ui_Dialog(object):
         self.spin_stok.setMaximum(100000)
         self.spin_stok.setObjectName("spin_stok")
         self.formLayout.setWidget(4, QtWidgets.QFormLayout.FieldRole, self.spin_stok)
+        self.lbl_toko = QtWidgets.QLabel(Dialog)
+        self.lbl_toko.setObjectName("lbl_toko")
+        self.formLayout.setWidget(5, QtWidgets.QFormLayout.LabelRole, self.lbl_toko)
+        self.cmb_toko_produk = QtWidgets.QComboBox(Dialog)
+        self.cmb_toko_produk.setObjectName("cmb_toko_produk")
+        self.formLayout.setWidget(5, QtWidgets.QFormLayout.FieldRole, self.cmb_toko_produk)
         self.verticalLayout.addLayout(self.formLayout)
         self.horizontalLayout = QtWidgets.QHBoxLayout()
         self.horizontalLayout.setObjectName("horizontalLayout")
@@ -89,6 +95,7 @@ class Ui_Dialog(object):
         self.lbl_bahan.setText(_translate("Dialog", "Bahan"))
         self.txt_bahan.setPlaceholderText(_translate("Dialog", "Contoh: Ceruty"))
         self.lbl_stok.setText(_translate("Dialog", "Stok Gudang"))
+        self.lbl_toko.setText(_translate("Dialog", "Toko (opsional)"))
         self.btn_simpan.setText(_translate("Dialog", "Simpan"))
         self.btn_batal.setText(_translate("Dialog", "Batal"))
 
