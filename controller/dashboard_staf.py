@@ -16,6 +16,7 @@ from model.Pengiriman import Pengiriman
 from model.Produk import Hijab
 from model.Toko import Toko
 
+from ui import tema
 from ui.dashboard_staf import Ui_MainWindow as StafUI
 
 
@@ -316,6 +317,7 @@ class HalamanStaf(QtWidgets.QMainWindow, StafUI):
             item_status = QtWidgets.QTableWidgetItem(
                 str(item["status"])
             )
+            tema.beri_warna_status(item_status)
 
             data = [
                 item_id,

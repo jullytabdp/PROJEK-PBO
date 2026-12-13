@@ -7,6 +7,7 @@ from PyQt5 import QtWidgets
 from controller.dashboard_admin import HalamanAdmin
 from controller.dashboard_staf import HalamanStaf
 from model.Pengguna import Pengguna
+from ui import tema
 from ui.form_login import Ui_MainWindow as LoginUI
 
 
@@ -39,7 +40,9 @@ class AppController:
 
     def __init__(self):
         sys.excepthook = _penangan_error_global
+        tema.siapkan_dpi()  # harus sebelum QApplication dibuat
         self.app = QtWidgets.QApplication(sys.argv)
+        tema.terapkan_tema(self.app)
         self.login = None
         self.window = None
 
@@ -91,7 +94,10 @@ class AppController:
                 return
 
             self.window = dashboard
-            self.window.show()
+            if tema.DASHBOARD_PENUH:
+                self.window.showMaximized()
+            else:
+                self.window.show()
             self.login.close()
         except Exception as err:
             traceback.print_exc()
