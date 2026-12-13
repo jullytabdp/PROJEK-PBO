@@ -25,6 +25,7 @@ from model.Pengiriman import Pengiriman
 from model.Produk import Hijab
 from model.Toko import Toko
 
+from ui import tema
 from ui.dashboard_admin import Ui_MainWindow as AdminUI
 
 
@@ -532,6 +533,7 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
             item_status = QtWidgets.QTableWidgetItem(
                 str(item["status"])
             )
+            tema.beri_warna_status(item_status)
 
             data = [
                 item_id,
