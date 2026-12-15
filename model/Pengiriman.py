@@ -12,37 +12,23 @@ class Pengiriman:
     def __init__(
         self,
         id_pengiriman=None,
-        id_produk=None,
         id_toko=None,
         tanggal='',
-        jumlah=0,
         status='Diproses',
         produk=None,
         toko=None,
         items=None
     ):
         self.__id_pengiriman = id_pengiriman
-        self.__id_produk = id_produk
         self.__id_toko = id_toko
         self.__tanggal = str(tanggal)
-        self.__jumlah = int(jumlah or 0)
         self.__status = status
         self.__produk = produk
         self.__toko = toko
         self.items = items or []
 
-        # Kompatibilitas dengan pemanggilan lama yang hanya mengirim satu produk.
-        if not self.items and id_produk is not None:
-            self.items = [{
-                'id_produk': int(id_produk),
-                'jumlah': int(jumlah)
-            }]
-
     def get_id_pengiriman(self):
         return self.__id_pengiriman
-
-    def get_id_produk(self):
-        return self.__id_produk
 
     def get_id_toko(self):
         return self.__id_toko
@@ -50,14 +36,8 @@ class Pengiriman:
     def get_tanggal(self):
         return self.__tanggal
 
-    def get_jumlah(self):
-        return self.__jumlah
-
     def get_status(self):
         return self.__status
-
-    def cek_ketersediaan_stok(self, stok):
-        return 0 < self.__jumlah <= int(stok)
 
     @staticmethod
     def _stok_terkunci(cursor, id_produk):
@@ -233,19 +213,15 @@ class Pengiriman:
                 produk_terkunci[item['id_produk']] = obj
 
             # Simpan data utama pengiriman.
-            pertama = items[0]
-
             cur.execute(
                 """
                 INSERT INTO pengiriman
-                    (id_produk, id_toko, tanggal, jumlah, status)
-                VALUES (%s, %s, %s, %s, %s)
+                    (id_toko, tanggal, status)
+                VALUES (%s, %s, %s)
                 """,
                 (
-                    pertama['id_produk'],
                     self.__id_toko,
                     self.__tanggal,
-                    pertama['jumlah'],
                     self.__status
                 )
             )
@@ -410,24 +386,18 @@ class Pengiriman:
                     (stok, pid)
                 )
 
-            pertama = items[0]
-
             # Perbarui data utama pengiriman.
             cur.execute(
                 """
                 UPDATE pengiriman
-                SET id_produk = %s,
-                    id_toko = %s,
+                SET id_toko = %s,
                     tanggal = %s,
-                    jumlah = %s,
                     status = %s
                 WHERE id_pengiriman = %s
                 """,
                 (
-                    pertama['id_produk'],
                     self.__id_toko,
                     self.__tanggal,
-                    pertama['jumlah'],
                     self.__status,
                     self.__id_pengiriman
                 )

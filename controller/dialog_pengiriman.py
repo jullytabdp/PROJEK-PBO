@@ -318,10 +318,8 @@ class Dialog_ubah_pengiriman(
     def __init__(
         self,
         id_pengiriman,
-        id_produk=None,
         id_toko=None,
         tanggal='',
-        jumlah=0,
         status='Diproses',
         parent=None
     ):
