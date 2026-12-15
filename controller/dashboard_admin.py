@@ -1,5 +1,3 @@
-"""Controller halaman Dashboard Admin (mengelola Produk, Toko, Pengiriman, Pengguna)."""
-
 from PyQt5 import QtCore, QtWidgets
 
 from controller.dialog_pengguna import (
@@ -615,6 +613,23 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
             self.tbl_pengiriman.item(row, 0).text()
         )
 
+        # Ambil status dari baris yang dipilih.
+        status = self.tbl_pengiriman.item(row, 5).text().strip()
+
+        # Pengiriman berstatus Dikirim atau Selesai tidak boleh dihapus.
+        # Penolakan dilakukan sebelum dialog konfirmasi ditampilkan.
+        if status != "Diproses":
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Aksi Ditolak",
+                (
+                    f"Pengiriman dengan status '{status}' tidak dapat dihapus. "
+                    "Hanya pengiriman berstatus 'Diproses' yang dapat dihapus."
+                )
+            )
+            return
+
+        # Konfirmasi hanya muncul untuk pengiriman berstatus Diproses.
         reply = QtWidgets.QMessageBox.question(
             self,
             "Konfirmasi",

@@ -1,5 +1,3 @@
-"""Model transaksi pengiriman dengan banyak produk dalam satu pengiriman."""
-
 from mysql.connector import Error
 from model.connectiondb import get_connection
 from model.Produk import Hijab
@@ -151,7 +149,8 @@ class Pengiriman:
 
     @staticmethod
     def select_detail_lengkap(id_pengiriman):
-        """Detail item pengiriman beserta nama produk (untuk dialog Lihat Detail)."""
+        """Detail item pengiriman beserta nama produk."""
+
         conn = get_connection()
         cur = conn.cursor(dictionary=True)
 
@@ -182,6 +181,7 @@ class Pengiriman:
             items = self._normalisasi_items(self.items)
 
             toko = Toko.select_by_id(self.__id_toko)
+
             if toko is None:
                 return False, 'Toko tujuan tidak ditemukan.'
 
@@ -189,7 +189,7 @@ class Pengiriman:
             conn.start_transaction()
             cur = conn.cursor(dictionary=True)
 
-            # Kunci dan validasi stok seluruh produk terlebih dahulu.
+            # Kunci dan validasi stok seluruh produk.
             produk_terkunci = {}
 
             for item in items:
@@ -441,6 +441,10 @@ class Pengiriman:
                 (status_baru, id_pengiriman)
             )
 
+            if cur.rowcount == 0:
+                conn.rollback()
+                return False, 'Data pengiriman tidak ditemukan.'
+
             conn.commit()
 
             return True, 'Status pengiriman berhasil diperbarui.'
@@ -463,6 +467,33 @@ class Pengiriman:
             conn.start_transaction()
             cur = conn.cursor(dictionary=True)
 
+            # Periksa status dan kunci data pengiriman.
+            cur.execute(
+                """
+                SELECT status
+                FROM pengiriman
+                WHERE id_pengiriman = %s
+                FOR UPDATE
+                """,
+                (id_pengiriman,)
+            )
+
+            pengiriman = cur.fetchone()
+
+            if pengiriman is None:
+                raise ValueError(
+                    'Data pengiriman tidak ditemukan.'
+                )
+
+            status = pengiriman['status']
+
+            # Hanya pengiriman berstatus Diproses yang boleh dihapus.
+            if status != 'Diproses':
+                raise ValueError(
+                    f'Pengiriman berstatus "{status}" tidak dapat dihapus. '
+                    'Pengiriman hanya boleh dihapus ketika status Diproses.'
+                )
+
             # Ambil semua produk dalam pengiriman.
             cur.execute(
                 """
@@ -476,28 +507,34 @@ class Pengiriman:
 
             rows = cur.fetchall()
 
-            # Kembalikan stok setiap produk.
+            # Kembalikan stok setiap produk ke gudang.
             for row in rows:
                 obj = Pengiriman._stok_terkunci(
                     cur,
                     row['id_produk']
                 )
 
-                if obj:
-                    obj.kembalikan_stok(row['jumlah'])
-
-                    cur.execute(
-                        """
-                        UPDATE produk
-                        SET stok = %s
-                        WHERE id_produk = %s
-                        """,
-                        (
-                            obj.get_stok(),
-                            row['id_produk']
-                        )
+                if obj is None:
+                    raise ValueError(
+                        f"Produk ID {row['id_produk']} tidak ditemukan. "
+                        'Penghapusan dibatalkan agar stok tidak berubah.'
                     )
 
+                obj.kembalikan_stok(row['jumlah'])
+
+                cur.execute(
+                    """
+                    UPDATE produk
+                    SET stok = %s
+                    WHERE id_produk = %s
+                    """,
+                    (
+                        obj.get_stok(),
+                        row['id_produk']
+                    )
+                )
+
+            # Hapus detail pengiriman.
             cur.execute(
                 """
                 DELETE FROM detail_pengiriman
@@ -506,6 +543,7 @@ class Pengiriman:
                 (id_pengiriman,)
             )
 
+            # Hapus data utama pengiriman.
             cur.execute(
                 """
                 DELETE FROM pengiriman
@@ -517,8 +555,8 @@ class Pengiriman:
             conn.commit()
 
             return True, (
-                'Pengiriman berhasil dihapus dan '
-                'seluruh stok produk dikembalikan.'
+                'Pengiriman berstatus Diproses berhasil dihapus '
+                'dan seluruh stok produk dikembalikan ke gudang.'
             )
 
         except (Error, ValueError) as e:
