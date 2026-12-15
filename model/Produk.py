@@ -1,5 +1,3 @@
-"""Modul model Produk (Superclass) dan Hijab (Subclass) dengan Inheritance."""
-
 from mysql.connector import Error
 from model.connectiondb import get_connection
 
@@ -7,10 +5,11 @@ from model.connectiondb import get_connection
 class Produk:
     """Superclass yang merepresentasikan produk umum di gudang."""
 
-    def __init__(self, id_produk=None, nama_produk="", stok=0):
+    def __init__(self, id_produk=None, nama_produk="", stok=0, id_toko=None):
         self._id_produk = id_produk
         self._nama_produk = nama_produk.strip()
         self._stok = int(stok)
+        self._id_toko = id_toko
 
     def get_id_produk(self):
         return self._id_produk
@@ -35,6 +34,12 @@ class Produk:
             raise ValueError("Stok produk tidak boleh bernilai negatif.")
         self._stok = nilai_stok
 
+    def get_id_toko(self):
+        return self._id_toko
+
+    def set_id_toko(self, id_toko):
+        self._id_toko = id_toko
+
     def kurangi_stok(self, jumlah):
         """Mengurangi stok produk jika jumlah valid dan stok mencukupi."""
         jumlah = int(jumlah)
@@ -42,7 +47,8 @@ class Produk:
             raise ValueError("Jumlah pengurangan stok harus lebih dari 0.")
         if jumlah > self._stok:
             raise ValueError(
-                f"Stok '{self._nama_produk}' tidak mencukupi (tersedia: {self._stok}, diminta: {jumlah})."
+                f"Stok '{self._nama_produk}' tidak mencukupi "
+                f"(tersedia: {self._stok}, diminta: {jumlah})."
             )
         self._stok -= jumlah
 
@@ -71,11 +77,15 @@ class Hijab(Produk):
         stok=0,
         id_toko=None,
     ):
-        super().__init__(id_produk=id_produk, nama_produk=nama_produk, stok=stok)
+        super().__init__(
+            id_produk=id_produk,
+            nama_produk=nama_produk,
+            stok=stok,
+            id_toko=id_toko
+        )
         self.__jenis_produk = jenis_produk.strip()
         self.__warna = warna.strip()
         self.__bahan = bahan.strip()
-        self.__id_toko = id_toko
 
     def get_jenis_produk(self):
         return self.__jenis_produk
@@ -100,12 +110,6 @@ class Hijab(Produk):
         if not bahan or not bahan.strip():
             raise ValueError("Bahan hijab tidak boleh kosong.")
         self.__bahan = bahan.strip()
-
-    def get_id_toko(self):
-        return self.__id_toko
-
-    def set_id_toko(self, id_toko):
-        self.__id_toko = id_toko
 
     def info(self):
         """Override method info() dari superclass Produk untuk detail hijab."""
@@ -134,8 +138,7 @@ class Hijab(Produk):
             id_toko=row["id_toko"],
         )
 
-
-#   ---------------- CRUD MASTER DATA PRODUK ------------------------------
+    # ---------------- CRUD MASTER DATA PRODUK ------------------------------
 
     @staticmethod
     def select_all():
@@ -220,7 +223,7 @@ class Hijab(Produk):
                     self.__warna,
                     self.__bahan,
                     self._stok,
-                    self.__id_toko,
+                    self._id_toko,
                 ),
             )
             conn.commit()
@@ -254,7 +257,7 @@ class Hijab(Produk):
                     self.__warna,
                     self.__bahan,
                     self._stok,
-                    self.__id_toko,
+                    self._id_toko,
                     self._id_produk,
                 ),
             )
@@ -276,7 +279,10 @@ class Hijab(Produk):
         try:
             conn = get_connection()
             cursor = conn.cursor()
-            cursor.execute("DELETE FROM produk WHERE id_produk = %s", (id_produk,))
+            cursor.execute(
+                "DELETE FROM produk WHERE id_produk = %s",
+                (id_produk,)
+            )
             conn.commit()
             if cursor.rowcount == 0:
                 return False, "Data produk tidak ditemukan."
